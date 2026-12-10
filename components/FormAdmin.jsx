@@ -15,7 +15,7 @@ const Isian = ({ label, nama, ...r }) => (
 export function FormLogin() {
   const [s, aksi, tunda] = useActionState(masuk, null);
   return (
-    <form action={aksi} className="panel flex w-full max-w-sm flex-col gap-4 p-7">
+    <form action={aksi} className="panel flex w-full max-w-sm flex-col gap-4 p-5 sm:p-7">
       <h1 className="font-display text-2xl font-bold">Masuk admin</h1>
       <Isian label="Email" nama="email" type="email" required autoComplete="email" />
       <Isian label="Password" nama="password" type="password" required autoComplete="current-password" />
@@ -28,12 +28,12 @@ export function FormLogin() {
 export function FormPassword() {
   const [s, aksi, tunda] = useActionState(gantiPassword, null);
   return (
-    <form action={aksi} className="panel flex w-full max-w-sm flex-col gap-4 p-7">
+    <form action={aksi} className="panel flex w-full max-w-sm flex-col gap-4 p-5 sm:p-7">
       <h1 className="font-display text-2xl font-bold">Ganti password</h1>
       <Isian label="Password baru" nama="baru" type="password" required minLength={8} autoComplete="new-password" />
       <Isian label="Ulangi password baru" nama="ulang" type="password" required autoComplete="new-password" />
       <Pesan s={s} />
-      <button className="btn-brand" disabled={tunda}>{tunda ? "Menyimpan…" : "Simpan password"}</button>
+      <button className="btn-brand w-full sm:w-fit" disabled={tunda}>{tunda ? "Menyimpan…" : "Simpan password"}</button>
     </form>
   );
 }
@@ -42,7 +42,7 @@ export function FormProduk({ awal, kategoriAda = [] }) {
   const [s, aksi, tunda] = useActionState(simpanProduk, null);
   const v = (k) => awal?.[k] ?? "";
   return (
-    <form action={aksi} className="panel flex w-full max-w-2xl flex-col gap-4 p-7">
+    <form action={aksi} className="panel flex w-full max-w-2xl flex-col gap-4 p-4 sm:p-7">
       <h1 className="font-display text-2xl font-bold">{awal ? "Ubah produk" : "Tambah produk"}</h1>
       {awal && <input type="hidden" name="id" value={awal.id} />}
 
@@ -69,7 +69,7 @@ export function FormProduk({ awal, kategoriAda = [] }) {
         </div>
         <div className="grid gap-4 sm:grid-cols-2">
           <Isian label="Urutan tampil (0 = biasa, angka kecil lebih dulu)" nama="urutan" type="number" min="0" max="9999" step="1" defaultValue={awal?.urutan ?? 0} />
-          <label className="mt-7 flex items-center gap-2 text-sm font-medium"><input type="checkbox" name="aktif" defaultChecked={awal?.aktif ?? true} className="size-4" /> Tampilkan di toko (aktif)</label>
+          <label className="flex items-center gap-2 text-sm font-medium sm:mt-7"><input type="checkbox" name="aktif" defaultChecked={awal?.aktif ?? true} className="size-4" /> Tampilkan di toko (aktif)</label>
         </div>
         <div><label htmlFor="varian" className="label">Varian harga per ukuran (opsional, satu per baris: Nama | Harga)</label><textarea id="varian" name="varian" rows={3} className="input" defaultValue={(awal?.varian || []).map((x) => `${x.nama} | ${x.harga}`).join("\n")} placeholder={"120 cm | 1650000\n160 cm | 2100000"} /><p className="mt-1 text-xs text-redam">Bila diisi, pelanggan memilih varian di halaman produk. Isi kolom Harga jual dengan varian termurah.</p></div>
         <Isian label="Badge (opsional, mis. Baru, Terlaris, Hemat)" nama="badge" maxLength={20} defaultValue={v("badge")} />
@@ -81,7 +81,7 @@ export function FormProduk({ awal, kategoriAda = [] }) {
           <Isian label="Finishing" nama="finishing" maxLength={200} defaultValue={v("finishing")} placeholder="mis. Melamine doff, teak oil" />
           <Isian label="Warna" nama="warna" maxLength={80} defaultValue={v("warna")} />
         </div>
-        <div className="grid gap-4 sm:grid-cols-4">
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4">
           <Isian label="Panjang (cm)" nama="panjang_cm" type="number" min="1" step="1" defaultValue={v("panjang_cm")} />
           <Isian label="Lebar (cm)" nama="lebar_cm" type="number" min="1" step="1" defaultValue={v("lebar_cm")} />
           <Isian label="Tinggi (cm)" nama="tinggi_cm" type="number" min="1" step="1" defaultValue={v("tinggi_cm")} />
@@ -95,7 +95,7 @@ export function FormProduk({ awal, kategoriAda = [] }) {
       </fieldset>
 
       <Pesan s={s} />
-      <div className="flex gap-3"><button className="btn-brand" disabled={tunda}>{tunda ? "Menyimpan…" : "Simpan produk"}</button><a href="/admin" className="btn-garis">Batal</a></div>
+      <div className="flex flex-wrap gap-3"><button className="btn-brand flex-1 sm:flex-none" disabled={tunda}>{tunda ? "Menyimpan…" : "Simpan produk"}</button><a href="/admin" className="btn-garis flex-1 sm:flex-none">Batal</a></div>
     </form>
   );
 }
@@ -104,7 +104,7 @@ export function TombolHapus({ aksi, id, nama }) {
   return (
     <form action={aksi} onSubmit={(e) => { if (!confirm(`Hapus "${nama}"?`)) e.preventDefault(); }}>
       <input type="hidden" name="id" value={id} />
-      <button className="btn-bahaya px-3 py-1.5">Hapus</button>
+      <button className="btn-bahaya px-3 py-1.5 text-xs sm:text-sm">Hapus</button>
     </form>
   );
 }
@@ -113,7 +113,7 @@ export function FormPengaturan({ awal }) {
   const [s, aksi, tunda] = useActionState(simpanPengaturan, null);
   const v = (k) => awal?.[k] ?? "";
   return (
-    <form action={aksi} className="panel flex w-full max-w-2xl flex-col gap-4 p-7">
+    <form action={aksi} className="panel flex w-full max-w-2xl flex-col gap-4 p-4 sm:p-7">
       <h1 className="font-display text-2xl font-bold">Pengaturan toko</h1>
       <Isian label="Nama toko" nama="nama" maxLength={80} defaultValue={v("nama")} />
       <Isian label="Tagline (judul besar di beranda)" nama="tagline" maxLength={160} defaultValue={v("tagline")} />
@@ -131,7 +131,7 @@ export function FormPengaturan({ awal }) {
         </div>
       </fieldset>
       <Pesan s={s} />
-      <button className="btn-brand w-fit" disabled={tunda}>{tunda ? "Menyimpan…" : "Simpan pengaturan"}</button>
+      <button className="btn-brand w-full sm:w-fit" disabled={tunda}>{tunda ? "Menyimpan…" : "Simpan pengaturan"}</button>
     </form>
   );
 }
@@ -139,12 +139,12 @@ export function FormPengaturan({ awal }) {
 export function FormImpor() {
   const [s, aksi, tunda] = useActionState(imporProduk, null);
   return (
-    <form action={aksi} className="panel flex w-full max-w-xl flex-col gap-4 p-7">
+    <form action={aksi} className="panel flex w-full max-w-xl flex-col gap-4 p-4 sm:p-7">
       <h1 className="font-display text-2xl font-bold">Impor produk dari CSV</h1>
       <p className="text-sm text-redam">Kolom wajib: <b>nama</b> dan <b>harga</b>. Kolom lain opsional (kategori, penggunaan, stok, bahan, dimensi, dll.). Paling mudah: <a href="/admin/ekspor" className="font-medium text-brand underline">Ekspor CSV</a>, ubah di Excel, lalu impor. Maksimal 200 baris dan 200 KB. Impor menambah produk baru, tidak menimpa yang sudah ada.</p>
       <div><label htmlFor="berkas" className="label">Berkas CSV</label><input id="berkas" name="berkas" type="file" accept=".csv,text/csv" required className="input" /></div>
       <Pesan s={s} />
-      <button className="btn-brand w-fit" disabled={tunda}>{tunda ? "Mengimpor…" : "Impor"}</button>
+      <button className="btn-brand w-full sm:w-fit" disabled={tunda}>{tunda ? "Mengimpor…" : "Impor"}</button>
     </form>
   );
 }
@@ -152,12 +152,12 @@ export function FormImpor() {
 export function FormAkun() {
   const [s, aksi, tunda] = useActionState(tambahAdmin, null);
   return (
-    <form action={aksi} className="panel mt-6 flex w-full max-w-md flex-col gap-4 p-6">
+    <form action={aksi} className="panel mt-6 flex w-full max-w-md flex-col gap-4 p-4 sm:p-6">
       <h2 className="font-display text-lg font-bold">Tambah admin</h2>
       <Isian label="Email" nama="email" type="email" required autoComplete="off" />
       <Isian label="Password awal (minimal 10 karakter)" nama="password" type="password" required minLength={10} autoComplete="new-password" />
       <Pesan s={s} />
-      <button className="btn-brand w-fit" disabled={tunda}>{tunda ? "Membuat…" : "Buat akun"}</button>
+      <button className="btn-brand w-full sm:w-fit" disabled={tunda}>{tunda ? "Membuat…" : "Buat akun"}</button>
     </form>
   );
 }

@@ -11,8 +11,8 @@ export default async function Ruangan() {
   return (
     <>
       <NavAdmin />
-      <main className="mx-auto max-w-5xl px-5 py-10">
-        <h1 className="mb-6 font-display text-2xl font-bold">Ruangan &amp; tanda (+)</h1>
+      <main className="mx-auto max-w-5xl px-4 py-6 sm:px-5 sm:py-10">
+        <h1 className="mb-5 font-display text-2xl font-bold">Ruangan &amp; tanda (+)</h1>
         <EditorRuangan ruangan={ruangan || []} produk={produk || []} />
       </main>
     </>

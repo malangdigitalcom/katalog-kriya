@@ -19,9 +19,9 @@ export default function EditorRuangan({ ruangan, produk }) {
   return (
     <div className="grid gap-6 lg:grid-cols-[1fr_22rem]">
       <div>
-        <div className="flex flex-wrap gap-3">
-          <select value={ru?.id ?? ""} onChange={(e) => setRuId(Number(e.target.value))} aria-label="Pilih ruangan" className="input w-56">{ruangan.map((r) => <option key={r.id} value={r.id}>{r.nama} ({r.jenis})</option>)}</select>
-          <select value={pid ?? ""} onChange={(e) => setPid(Number(e.target.value))} aria-label="Produk yang ditandai" className="input w-64">{produk.map((p) => <option key={p.id} value={p.id}>{p.nama}</option>)}</select>
+        <div className="flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:gap-3">
+          <select value={ru?.id ?? ""} onChange={(e) => setRuId(Number(e.target.value))} aria-label="Pilih ruangan" className="input w-full sm:w-56">{ruangan.map((r) => <option key={r.id} value={r.id}>{r.nama} ({r.jenis})</option>)}</select>
+          <select value={pid ?? ""} onChange={(e) => setPid(Number(e.target.value))} aria-label="Produk yang ditandai" className="input w-full sm:w-64">{produk.map((p) => <option key={p.id} value={p.id}>{p.nama}</option>)}</select>
         </div>
         {ru ? (
           <>
@@ -33,13 +33,13 @@ export default function EditorRuangan({ ruangan, produk }) {
             <h3 className="mt-6 font-semibold">Produk yang ditandai</h3>
             <ul className="panel mt-2 divide-y divide-garis">
               {!ru.tanda?.length && <li className="p-4 text-sm text-redam">Belum ada tanda. Pilih produk lalu klik foto.</li>}
-              {ru.tanda?.map((t) => <li key={t.id} className="flex items-center justify-between p-3 text-sm"><span>{nama(t.produk_id)}</span><TombolHapus aksi={hapusTanda} id={t.id} nama={`tanda ${nama(t.produk_id)}`} /></li>)}
+              {ru.tanda?.map((t) => <li key={t.id} className="flex flex-wrap items-center justify-between gap-2 p-3 text-sm"><span className="min-w-0 truncate">{nama(t.produk_id)}</span><TombolHapus aksi={hapusTanda} id={t.id} nama={`tanda ${nama(t.produk_id)}`} /></li>)}
             </ul>
           </>
         ) : <p className="panel mt-4 p-8 text-center text-redam">Belum ada ruangan. Tambahkan lewat formulir di samping.</p>}
       </div>
       <div className="flex flex-col gap-4">
-        <form key={`${ubah}-${ru?.id}`} action={simpanRuangan} className="panel flex flex-col gap-3 p-5">
+        <form key={`${ubah}-${ru?.id}`} action={simpanRuangan} className="panel flex flex-col gap-3 p-4 sm:p-5">
           <h3 className="font-display text-lg font-bold">{ubah ? "Ubah ruangan ini" : "Ruangan baru"}</h3>
           {ubah && <input type="hidden" name="id" value={ru.id} />}
           <div><label htmlFor="rn" className="label">Nama</label><input id="rn" name="nama" required className="input" defaultValue={ubah ? ru.nama : ""} /></div>
@@ -48,7 +48,7 @@ export default function EditorRuangan({ ruangan, produk }) {
           <button className="btn-brand">Simpan ruangan</button>
         </form>
         {ru && (
-          <div className="flex gap-2">
+          <div className="flex flex-wrap gap-2">
             <button onClick={() => setUbah(!ubah)} className="btn-garis flex-1">{ubah ? "Batal ubah" : "Ubah ruangan ini"}</button>
             <TombolHapus aksi={hapusRuangan} id={ru.id} nama={ru.nama} />
           </div>
