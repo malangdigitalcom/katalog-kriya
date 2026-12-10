@@ -46,12 +46,12 @@ export default function Etalase({ produk, ruangan }) {
       <section id="display" className="mx-auto max-w-6xl scroll-mt-20 px-5 pt-14">
         <h2 className="font-display text-3xl font-bold">Ruang display</h2>
         <p className="mt-2 max-w-xl text-redam">Klik tanda <b>+</b> pada furnitur untuk melihat detail, harga, dan memesannya.</p>
-        <div className="mt-5 flex gap-2">
+        <div className="mt-5 flex flex-wrap gap-2">
           {[["indoor", "Indoor"], ["outdoor", "Outdoor"]].map(([k, n]) => (
             <button key={k} onClick={() => { setJenis(k); setRuId(null); setTId(null); }} aria-pressed={jenis === k} className={jenis === k ? "btn-brand" : "btn-garis"}>{n}</button>
           ))}
           {daftar.length > 1 && (
-            <select value={ru?.id} onChange={(e) => { setRuId(Number(e.target.value)); setTId(null); }} aria-label="Pilih ruangan" className="input w-48">
+            <select value={ru?.id} onChange={(e) => { setRuId(Number(e.target.value)); setTId(null); }} aria-label="Pilih ruangan" className="input w-full sm:w-48">
               {daftar.map((r) => <option key={r.id} value={r.id}>{r.nama}</option>)}
             </select>
           )}
@@ -117,9 +117,9 @@ export default function Etalase({ produk, ruangan }) {
           </div>
           <div className="panel flex max-h-[28rem] flex-col p-4">
             <h3 className="font-display text-lg font-bold">Cari &amp; pasang produk</h3>
-            <div className="mt-3 flex gap-2">
-              <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Cari produk" aria-label="Cari produk simulasi" className="input" />
-              <select value={stokF} onChange={(e) => setStokF(e.target.value)} aria-label="Stok" className="input w-28"><option value="semua">Semua</option><option value="ada">Tersedia</option><option value="habis">Habis</option></select>
+            <div className="mt-3 flex flex-col gap-2 sm:flex-row">
+              <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Cari produk" aria-label="Cari produk simulasi" className="input sm:flex-1" />
+              <select value={stokF} onChange={(e) => setStokF(e.target.value)} aria-label="Stok" className="input sm:w-28"><option value="semua">Semua</option><option value="ada">Tersedia</option><option value="habis">Habis</option></select>
             </div>
             <ul className="mt-3 flex-1 divide-y divide-garis overflow-y-auto">
               {picker.length === 0 && <li className="py-6 text-center text-sm text-redam">Tidak ada produk yang cocok.</li>}

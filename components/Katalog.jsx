@@ -62,14 +62,14 @@ export default function Katalog({ produk, judul = "Daftar produk", intro, linkKa
       <h2 className="font-display text-3xl font-bold">{judul}</h2>
       <p className="mt-2 max-w-xl text-redam">{intro || "Cari, saring, dan simpan favoritmu. Tambahkan beberapa produk ke keranjang lalu pesan sekaligus lewat WhatsApp."}</p>
 
-      <div className="mt-6 flex flex-col gap-3 md:flex-row">
-        <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Cari nama, bahan, atau warna" aria-label="Cari produk" className="input md:flex-1" />
-        <select value={urut} onChange={(e) => setUrut(e.target.value)} aria-label="Urutkan" className="input md:w-48">
+      <div className="mt-6 grid grid-cols-2 gap-2.5 md:flex md:flex-row md:gap-3">
+        <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Cari nama, bahan, atau warna" aria-label="Cari produk" className="input col-span-2 md:flex-1" />
+        <select value={urut} onChange={(e) => setUrut(e.target.value)} aria-label="Urutkan" className="input md:w-44">
           <option value="baru">Pilihan toko</option><option value="murah">Termurah</option><option value="mahal">Termahal</option><option value="nama">Nama A–Z</option>
         </select>
-        <select value={stokF} onChange={(e) => setStokF(e.target.value)} aria-label="Stok" className="input md:w-40"><option value="semua">Semua stok</option><option value="ada">Tersedia</option><option value="habis">Habis</option></select>
+        <select value={stokF} onChange={(e) => setStokF(e.target.value)} aria-label="Stok" className="input md:w-36"><option value="semua">Semua stok</option><option value="ada">Tersedia</option><option value="habis">Habis</option></select>
         <select value={pakai} onChange={(e) => setPakai(e.target.value)} aria-label="Indoor atau outdoor" className="input md:w-40"><option value="semua">Indoor &amp; outdoor</option>{PENGGUNAAN.filter(([k]) => k !== "indoor-outdoor").map(([k, n]) => <option key={k} value={k}>{n}</option>)}</select>
-        <button onClick={() => setFavOnly(!favOnly)} aria-pressed={favOnly} className={favOnly ? "btn-brand" : "btn-garis"}>♥ Favorit ({favs.length})</button>
+        <button onClick={() => setFavOnly(!favOnly)} aria-pressed={favOnly} className={`whitespace-nowrap ${favOnly ? "btn-brand" : "btn-garis"}`}>♥ Favorit ({favs.length})</button>
       </div>
 
       <div className="mt-4 flex flex-wrap gap-2">
@@ -83,7 +83,7 @@ export default function Katalog({ produk, judul = "Daftar produk", intro, linkKa
       {tampil.length === 0 ? (
         <p className="panel mt-8 p-10 text-center text-redam">Produk tidak ditemukan. Ubah kata kunci atau pilih kategori lain.</p>
       ) : (
-        <div className="mt-8 grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-4">
+        <div className="mt-6 grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 lg:grid-cols-4">
           {tampilHal.map((p) => <KartuProduk key={p.id} p={p} favorit={favs.includes(p.id)} onFavorit={ubahFav} banding={banding.includes(p.id)} onBanding={ubahBanding} onTambah={(id) => { ubahJumlah(id); }} />)}
         </div>
       )}
@@ -104,7 +104,7 @@ export default function Katalog({ produk, judul = "Daftar produk", intro, linkKa
       <Perbandingan daftar={banding.map((id) => produk.find((p) => p.id === id)).filter(Boolean)} onHapus={(id) => setBanding((b) => b.filter((x) => x !== id))} onKosongkan={() => setBanding([])} />
 
       {jumlah > 0 && !buka && (
-        <button onClick={() => setBuka(true)} className="btn-brand fixed bottom-5 right-5 z-40 rounded-full px-5 py-3.5 shadow-xl">Keranjang ({jumlah}) · {rupiah(total)}</button>
+        <button onClick={() => setBuka(true)} className="btn-brand fixed bottom-4 right-4 z-40 max-w-[calc(100vw-2rem)] rounded-full px-4 py-3 shadow-xl sm:bottom-5 sm:right-5 sm:px-5">Keranjang ({jumlah}) · {rupiah(total)}</button>
       )}
 
       {buka && (

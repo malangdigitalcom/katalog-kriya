@@ -65,13 +65,13 @@ export default async function Admin({ searchParams }) {
         </section>
         <div className="mt-10 flex flex-wrap items-center justify-between gap-3">
           <h2 className="font-display text-2xl font-bold">Produk</h2>
-          <div className="flex gap-2">
+          <div className="flex flex-wrap gap-2">
             <a href="/admin/ekspor" className="btn-garis">Ekspor CSV</a>
             <Link href="/admin/impor" className="btn-garis">Impor CSV</Link>
             <Link href="/admin/produk/baru" className="btn-brand">Tambah produk</Link>
           </div>
         </div>
-        <form action="/admin" method="get" role="search" className="mt-4 flex gap-2">
+        <form action="/admin" method="get" role="search" className="mt-4 flex flex-wrap gap-2 sm:flex-nowrap">
           <input name="q" defaultValue={q} placeholder="Cari nama atau kategori" aria-label="Cari produk" maxLength={60} className="input" />
           <button className="btn-garis">Cari</button>
           {q && <Link href="/admin" className="btn-garis">Reset</Link>}
@@ -86,7 +86,7 @@ export default async function Admin({ searchParams }) {
                 <p className="truncate font-semibold">{p.nama}{p.aktif === false && <span className="ml-2 rounded bg-stone-200 px-1.5 py-0.5 align-middle text-xs font-bold text-redam">Nonaktif</span>}{p.badge && <span className="ml-2 rounded bg-brand px-1.5 py-0.5 align-middle text-xs font-bold text-white">{p.badge}</span>}</p>
                 <p className="text-sm text-redam">{p.kategori || "Tanpa kategori"}{labelPenggunaan(p.penggunaan) ? ` · ${labelPenggunaan(p.penggunaan)}` : ""} · {rupiah(p.harga)} · Stok {p.stok ?? "–"}</p>
               </div>
-              <div className="flex gap-2"><form action={ubahAktif}><input type="hidden" name="id" value={p.id} /><input type="hidden" name="aktif" value={p.aktif === false ? "true" : "false"} /><button className="btn-garis px-3 py-1.5">{p.aktif === false ? "Aktifkan" : "Nonaktifkan"}</button></form><Link href={`/admin/produk/${p.id}/ubah`} className="btn-garis px-3 py-1.5">Ubah</Link><TombolHapus aksi={hapusProduk} id={p.id} nama={p.nama} /></div>
+              <div className="flex flex-wrap gap-2"><form action={ubahAktif}><input type="hidden" name="id" value={p.id} /><input type="hidden" name="aktif" value={p.aktif === false ? "true" : "false"} /><button className="btn-garis px-3 py-1.5">{p.aktif === false ? "Aktifkan" : "Nonaktifkan"}</button></form><Link href={`/admin/produk/${p.id}/ubah`} className="btn-garis px-3 py-1.5">Ubah</Link><TombolHapus aksi={hapusProduk} id={p.id} nama={p.nama} /></div>
             </li>
           ))}
         </ul>
