@@ -85,7 +85,7 @@ export default function NavAdminKlien({ aksiKeluar }) {
                   key={m.href}
                   href={m.href}
                   aria-current={aktif ? "page" : undefined}
-                  className={`rounded-md px-1.5 py-1 transition-colors hover:text-brand ${
+                  className={`whitespace-nowrap rounded-md px-1.5 py-1 transition-colors hover:text-brand ${
                     aktif ? "bg-stone-100 font-semibold text-brand" : ""
                   }`}
                 >
@@ -93,7 +93,7 @@ export default function NavAdminKlien({ aksiKeluar }) {
                 </Link>
               );
             })}
-            <Link href="/" className="text-redam transition-colors hover:text-brand">
+            <Link href="/" className="whitespace-nowrap text-redam transition-colors hover:text-brand">
               Lihat toko
             </Link>
           </nav>
